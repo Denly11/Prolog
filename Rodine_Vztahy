@@ -1,0 +1,48 @@
+%definice 
+    %vztahy: 
+
+  
+
+dedecek(stepan,milan). 
+dedecek(igor,pavla). 
+dedecek(lucian,jakub). 
+dedecek(antonin,lucie). 
+babicka(klara,milan). 
+babicka(martina,pavla). 
+babicka(lucika,jakub). 
+babicka(veronika,lucie). 
+  
+otec(milan,dana).  
+otec(milan,petr).  
+otec(milan,david). 
+otec(jakub,jana). %!!!oni jsou spolu 
+otec(jakub,milana).  
+matka(pavla,dana).  
+matka(pavla,petr).  
+matka(pavla,david). 
+matka(lucie,jana). %!!!oni jsou spolu 
+matka(lucie,milana).  
+zena(dana).  
+zena(X) :- matka(X,_).  
+muz(petr).  
+muz(david).  
+muz(X) :- oteck(X,_).  
+rodic(X,Y) :- otec(X,Y).  
+rodic(X,Y) :- matka(X,Y).  
+sourozenci(X,Y) :- otec(O,X), otec(O,Y), X\=Y, matka(M,X), matka(M,Y).   
+sourozenci(milan,pavla). 
+sestrenice(X,Y) :- zena(X), rodic(P,X), X\=Y ,rodic(Q,Y), sourozenci(P,Q). 
+potomek(Y,X) :- otec(X,Y); matka(X,Y).  
+sestra(X,Y) :- zena(X), sourozenci(X,Y). 
+bratr(X,Y) :- muz(X), sourozenci(X,Y).  
+    
+  %funkce: 
+ write_all_X(Goal,X,Name):-  
+     call(Goal),  
+     write(' '),  
+    write(Name),write('='),write(X),nl,fail.  
+write_all_X(_,_,_).  
+
+%"aktivní kod" 
+program :- write_all_X(sestrenice(X,david),X,'X'). 
+:- program.  
